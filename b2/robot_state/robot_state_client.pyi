@@ -1,0 +1,59 @@
+from __future__ import annotations
+import json as json
+import unitree_sdk2py.rpc.client
+from unitree_sdk2py.rpc.client import Client
+__all__: list[str] = ['Client', 'ROBOT_STATE_API_ID_GET_PKG_VERSION', 'ROBOT_STATE_API_ID_LOWPOWER_STATUS', 'ROBOT_STATE_API_ID_LOWPOWER_SWITCH', 'ROBOT_STATE_API_ID_REPORT_FREQ', 'ROBOT_STATE_API_ID_SERVICE_LIST', 'ROBOT_STATE_API_ID_SERVICE_SWITCH', 'ROBOT_STATE_API_VERSION', 'ROBOT_STATE_ERR_SERVICE_PROTECTED', 'ROBOT_STATE_ERR_SERVICE_SWITCH', 'ROBOT_STATE_SERVICE_NAME', 'RPC_API_ID_INTERNAL_API_VERSION', 'RPC_API_ID_LEASE_APPLY', 'RPC_API_ID_LEASE_RENEWAL', 'RPC_ERR_CLIENT_API_DATA', 'RPC_ERR_CLIENT_API_NOT_MATCH', 'RPC_ERR_CLIENT_API_NOT_REG', 'RPC_ERR_CLIENT_API_TIMEOUT', 'RPC_ERR_CLIENT_LEASE_INVALID', 'RPC_ERR_CLIENT_SEND', 'RPC_ERR_SERVER_API_NOT_IMPL', 'RPC_ERR_SERVER_API_PARAMETER', 'RPC_ERR_SERVER_INTERNAL', 'RPC_ERR_SERVER_LEASE_DENIED', 'RPC_ERR_SERVER_LEASE_EXIST', 'RPC_ERR_SERVER_LEASE_NOT_EXIST', 'RPC_ERR_SERVER_SEND', 'RPC_ERR_UNKNOWN', 'RPC_INTERNAL_API_ID_MAX', 'RPC_LEASE_TERM', 'RPC_OK', 'RobotStateClient', 'ServiceState', 'json']
+
+
+class RobotStateClient(unitree_sdk2py.rpc.client.Client):
+    def GetPkgVersion(self):
+        ...
+    def Init(self):
+        ...
+    def LowPowerStatus(self):
+        ...
+    def LowPowerSwitch(self, swit: int):
+        ...
+    def ServiceList(self):
+        ...
+    def ServiceSwitch(self, name: str, switch: bool):
+        ...
+    def SetReportFreq(self, interval: int, duration: int):
+        ...
+    def __init__(self):
+        ...
+
+
+class ServiceState:
+    def __init__(self, name: str = None, status: int = None, protect: bool = None):
+        ...
+ROBOT_STATE_API_ID_GET_PKG_VERSION: int = 1006
+ROBOT_STATE_API_ID_LOWPOWER_STATUS: int = 1005
+ROBOT_STATE_API_ID_LOWPOWER_SWITCH: int = 1004
+ROBOT_STATE_API_ID_REPORT_FREQ: int = 1002
+ROBOT_STATE_API_ID_SERVICE_LIST: int = 1003
+ROBOT_STATE_API_ID_SERVICE_SWITCH: int = 1001
+ROBOT_STATE_API_VERSION: str = '1.0.0.2'
+ROBOT_STATE_ERR_SERVICE_PROTECTED: int = 5202
+ROBOT_STATE_ERR_SERVICE_SWITCH: int = 5201
+ROBOT_STATE_SERVICE_NAME: str = 'robot_state'
+RPC_API_ID_INTERNAL_API_VERSION: int = 1
+RPC_API_ID_LEASE_APPLY: int = 101
+RPC_API_ID_LEASE_RENEWAL: int = 102
+RPC_ERR_CLIENT_API_DATA: int = 3106
+RPC_ERR_CLIENT_API_NOT_MATCH: int = 3105
+RPC_ERR_CLIENT_API_NOT_REG: int = 3103
+RPC_ERR_CLIENT_API_TIMEOUT: int = 3104
+RPC_ERR_CLIENT_LEASE_INVALID: int = 3107
+RPC_ERR_CLIENT_SEND: int = 3102
+RPC_ERR_SERVER_API_NOT_IMPL: int = 3203
+RPC_ERR_SERVER_API_PARAMETER: int = 3204
+RPC_ERR_SERVER_INTERNAL: int = 3202
+RPC_ERR_SERVER_LEASE_DENIED: int = 3205
+RPC_ERR_SERVER_LEASE_EXIST: int = 3207
+RPC_ERR_SERVER_LEASE_NOT_EXIST: int = 3206
+RPC_ERR_SERVER_SEND: int = 3201
+RPC_ERR_UNKNOWN: int = 3001
+RPC_INTERNAL_API_ID_MAX: int = 100
+RPC_LEASE_TERM: float = 1.0
+RPC_OK: int = 0

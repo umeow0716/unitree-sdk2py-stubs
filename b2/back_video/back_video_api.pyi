@@ -1,0 +1,9 @@
+"""
+
+" service name
+"""
+from __future__ import annotations
+__all__: list[str] = ['ROBOT_BACK_VIDEO_API_ID_GETIMAGESAMPLE', 'ROBOT_BACK_VIDEO_API_VERSION', 'ROBOT_BACK_VIDEO_SERVICE_NAME']
+ROBOT_BACK_VIDEO_API_ID_GETIMAGESAMPLE: int = 1001
+ROBOT_BACK_VIDEO_API_VERSION: str = '1.0.0.0'
+ROBOT_BACK_VIDEO_SERVICE_NAME: str = 'back_videohub'
